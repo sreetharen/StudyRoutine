@@ -1,0 +1,7 @@
+# Ignore Visual Studio temporary build folders
+[Bb]in/
+[Oo]bj/
+.vs/
+
+# Ignore your local SQLite testing database
+studyroutine.db3

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StudyRoutine.TaskPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:StudyRoutine.Models"
+    Title="Tasks"
+    BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="Task Management" FontSize="28" FontAttributes="Bold" TextColor="Black" />
+            <Label Text="Swipe tasks left to complete or right to delete" FontSize="14" TextColor="#666666" />
+
+            <Frame BackgroundColor="White" BorderColor="Transparent" CornerRadius="16" Padding="20">
+                <Frame.Shadow>
+                    <Shadow Brush="Black" Offset="0,8" Radius="15" Opacity="0.06" />
+                </Frame.Shadow>
+
+                <VerticalStackLayout Spacing="14">
+                    <Entry x:Name="TitleEntry" Placeholder="Enter task title" TextColor="Black" BackgroundColor="Transparent" PlaceholderColor="#999999" />
+                    <Entry x:Name="SubjectEntry" Placeholder="Enter subject" TextColor="Black" BackgroundColor="Transparent" PlaceholderColor="#999999" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Due Date" FontSize="13" TextColor="#555555" />
+                            <DatePicker x:Name="DueDatePicker" BackgroundColor="Transparent" TextColor="Black" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Due Time" FontSize="13" TextColor="#555555" />
+                            <TimePicker x:Name="DueTimePicker" BackgroundColor="Transparent" TextColor="Black" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Remind Me" FontSize="13" TextColor="#555555" />
+                        <Picker x:Name="ReminderPicker" BackgroundColor="Transparent" TextColor="Black">
+                            <Picker.Items>
+                                <x:String>At deadline</x:String>
+                                <x:String>1 hour before</x:String>
+                                <x:String>1 day before</x:String>
+                                <x:String>1 week before</x:String>
+                                <x:String>No reminder</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <Button Text="Add Task" BackgroundColor="Black" TextColor="White" CornerRadius="12" HeightRequest="50" Clicked="OnAddTaskClicked" Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Your Tasks" FontSize="20" FontAttributes="Bold" TextColor="Black" Margin="0,10,0,0" />
+
+            <CollectionView x:Name="TaskCollectionView">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12" Margin="0,40,0,0">
+                        <Label Text="🏖️" FontSize="64" HorizontalOptions="Center" />
+                        <Label Text="All caught up!" FontSize="20" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                        <Label Text="Time to relax or add a new task." TextColor="#777777" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:TaskItem">
+
+                        <SwipeView Margin="0,0,0,14">
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Done" BackgroundColor="#22C55E" Invoked="OnCompleteSwipeItemInvoked" CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete" BackgroundColor="#EF4444" Invoked="OnDeleteTaskClicked" CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Frame BackgroundColor="White" BorderColor="Transparent" CornerRadius="14" Padding="16">
+                                <Frame.Shadow>
+                                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.04" />
+                                </Frame.Shadow>
+
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="8">
+
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold">
+                                            <Label.Style>
+                                                <Style TargetType="Label">
+                                                    <Setter Property="TextColor" Value="Black" />
+                                                    <Setter Property="TextDecorations" Value="None" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                                            <Setter Property="TextColor" Value="#A1A1AA" />
+                                                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Label.Style>
+                                        </Label>
+
+                                        <Frame BackgroundColor="#EFF6FF" BorderColor="Transparent" CornerRadius="6" Padding="8,4" HorizontalOptions="Start">
+                                            <Label Text="{Binding Subject}" FontSize="12" FontAttributes="Bold">
+                                                <Label.Style>
+                                                    <Style TargetType="Label">
+                                                        <Setter Property="TextColor" Value="#1D4ED8" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                                                <Setter Property="TextColor" Value="#A1A1AA" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Label.Style>
+                                            </Label>
+                                        </Frame>
+
+                                        <Label Text="{Binding DueDate, StringFormat='Due: {0:dd MMM yyyy, h:mm tt}'}" FontSize="13">
+                                            <Label.Style>
+                                                <Style TargetType="Label">
+                                                    <Setter Property="TextColor" Value="#777777" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding IsOverdue}" Value="True">
+                                                            <Setter Property="TextColor" Value="#EF4444" />
+                                                            <Setter Property="FontAttributes" Value="Bold" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                                            <Setter Property="TextColor" Value="#D4D4D8" />
+                                                            <Setter Property="FontAttributes" Value="None" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Label.Style>
+                                        </Label>
+
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="1" Text="✓" FontSize="28" FontAttributes="Bold" TextColor="#22C55E" IsVisible="{Binding IsCompleted}" VerticalOptions="Center" />
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

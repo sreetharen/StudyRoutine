@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StudyRoutine.FocusTimerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F9FAFB"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,30,24,24" Spacing="24">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Focus Timer" FontSize="28" FontAttributes="Bold" TextColor="Black" />
+                <Label Text="Start a focused study session" FontSize="14" TextColor="#666666" />
+            </VerticalStackLayout>
+
+            <Frame BackgroundColor="White" BorderColor="Transparent" CornerRadius="16" Padding="20">
+                <Frame.Shadow>
+                    <Shadow Brush="Black" Offset="0,6" Radius="12" Opacity="0.05" />
+                </Frame.Shadow>
+
+                <VerticalStackLayout Spacing="14">
+                    <Entry x:Name="SubjectEntry" Placeholder="Enter subject" TextColor="Black" BackgroundColor="Transparent" PlaceholderColor="#999999" />
+
+                    <Picker x:Name="DurationPicker" Title="Select duration" BackgroundColor="Transparent" TextColor="Black">
+                        <Picker.Items>
+                            <x:String>1 minutes</x:String>
+                            <x:String>25 minutes</x:String>
+                            <x:String>30 minutes</x:String>
+                            <x:String>45 minutes</x:String>
+                            <x:String>60 minutes</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="White" BorderColor="Transparent" CornerRadius="16" Padding="32">
+                <Frame.Shadow>
+                    <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.08" />
+                </Frame.Shadow>
+
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label Text="Remaining Time" FontSize="14" TextColor="#666666" HorizontalOptions="Center" />
+                    <Label x:Name="TimerLabel" Text="00:00" FontSize="56" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center" />
+                    <Label x:Name="SessionStatusLabel" Text="Choose a duration and start." FontSize="14" TextColor="#777777" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
+                <Button x:Name="StartBtn" Grid.Column="0" Grid.ColumnSpan="2" Text="Start" BackgroundColor="Black" TextColor="White" CornerRadius="12" HeightRequest="50" Clicked="OnStartClicked" />
+
+                <Button x:Name="PauseBtn" Grid.Column="0" Text="Pause" BackgroundColor="#F3F4F6" TextColor="Black" CornerRadius="12" HeightRequest="50" IsVisible="False" Clicked="OnPauseClicked" />
+                <Button x:Name="ResumeBtn" Grid.Column="0" Text="Resume" BackgroundColor="Black" TextColor="White" CornerRadius="12" HeightRequest="50" IsVisible="False" Clicked="OnResumeClicked" />
+
+                <Button x:Name="ResetBtn" Grid.Column="1" Text="Reset" BackgroundColor="#EF4444" TextColor="White" CornerRadius="12" HeightRequest="50" IsVisible="False" Clicked="OnResetClicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

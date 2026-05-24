@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="StudyRoutine.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:StudyRoutine"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="White"
+    Shell.ForegroundColor="Black"
+    Shell.TitleColor="Black"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarTitleColor="Black"
+    Shell.TabBarUnselectedColor="#999999"
+    Shell.NavBarHasShadow="False">
+
+    <TabBar>
+        <Tab Title="Dashboard" Icon="icon_dashboard.png">
+            <ShellContent Route="DashboardPage" ContentTemplate="{DataTemplate local:DashboardPage}" />
+        </Tab>
+
+        <Tab Title="Tasks" Icon="icon_tasks.png">
+            <ShellContent Route="TaskPage" ContentTemplate="{DataTemplate local:TaskPage}" />
+        </Tab>
+
+        <Tab Title="Planner" Icon="icon_planner.png">
+            <ShellContent Route="StudyPlannerPage" ContentTemplate="{DataTemplate local:StudyPlannerPage}" />
+        </Tab>
+
+        <Tab Title="Timer" Icon="icon_timer.png">
+            <ShellContent Route="FocusTimerPage" ContentTemplate="{DataTemplate local:FocusTimerPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

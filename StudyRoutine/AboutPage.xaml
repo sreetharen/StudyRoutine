@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StudyRoutine.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="About"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,40,24,24" Spacing="24" HorizontalOptions="Center">
+
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="100"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label
+                    Text="StudyRoutine"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    HorizontalOptions="Center" />
+
+                <Label
+                    Text="Version 1.0"
+                    FontSize="14"
+                    TextColor="#666666"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Frame
+                BackgroundColor="#F8F9FA"
+                BorderColor="#E5E7EB"
+                CornerRadius="16"
+                Padding="20"
+                HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="App Description"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        Text="StudyRoutine provides a centralized platform to schedule study sessions, manage tasks, and track focus hours to ensure a consistent and productive learning habit."
+                        FontSize="14"
+                        LineHeight="1.5"
+                        TextColor="#444444" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame
+                BackgroundColor="#F8F9FA"
+                BorderColor="#E5E7EB"
+                CornerRadius="16"
+                Padding="20"
+                HasShadow="False">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Developer Credit"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        Text="Developed by: Sreetharen"
+                        FontSize="14"
+                        TextColor="#444444" />
+
+                    <BoxView HeightRequest="1" Color="#E5E7EB" Margin="0,8" />
+
+                    <Label
+                        Text="SDG Goal"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="Black" />
+
+                    <Label
+                        Text="Aligned with UN SDG 4: Quality Education."
+                        FontSize="14"
+                        TextColor="#444444" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
